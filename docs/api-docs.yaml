@@ -1,0 +1,565 @@
+openapi: 3.0.1
+info:
+  title: API Банковских Карт
+  description: Документация API приложения для работы с банковскими картами
+  version: "1.0"
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+security:
+- Bearer Authentication: []
+tags:
+- name: Страница для админа
+  description: API для управления под ролью администратора
+paths:
+  /api/admin/users/update:
+    put:
+      tags:
+      - Страница для админа
+      summary: Обновить пользователя
+      operationId: updateUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /api/user/cards/transfer:
+    post:
+      tags:
+      - user-controller
+      summary: Перевод между своими картами
+      operationId: transferMoney
+      parameters:
+      - name: fromCardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: toCardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: amount
+        in: query
+        required: true
+        schema:
+          minimum: 1
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /api/user/cards/block:
+    post:
+      tags:
+      - user-controller
+      summary: Запрос на блокировку своей карты
+      operationId: blockCard
+      parameters:
+      - name: cardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /api/auth/login:
+    post:
+      tags:
+      - auth-controller
+      summary: "Авторизация пользователя, возвращает JWT токен"
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/admin/users/register:
+    post:
+      tags:
+      - Страница для админа
+      summary: Регистрация нового пользователя
+      operationId: registerUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+  /api/admin/transfer:
+    post:
+      tags:
+      - Страница для админа
+      summary: Перевести деньги между картами
+      operationId: transferMoney_1
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: firstCardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: secondCardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: amount
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: boolean
+  /api/admin/cards/add:
+    post:
+      tags:
+      - Страница для админа
+      summary: Добавление новой карты
+      operationId: addCard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrUpdateCardDto'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: boolean
+  /api/admin/activate/{id}:
+    post:
+      tags:
+      - Страница для админа
+      summary: Активация карты
+      operationId: activateCard
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: boolean
+  /api/user/cards:
+    get:
+      tags:
+      - user-controller
+      summary: Просмотр всех своих карт (с пагинацией и сортировкой)
+      operationId: getUserCards
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sortBy
+        in: query
+        required: false
+        schema:
+          type: string
+          default: id
+      - name: direction
+        in: query
+        required: false
+        schema:
+          type: string
+          default: asc
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PageCardDto'
+  /api/user/cards/balance:
+    get:
+      tags:
+      - user-controller
+      summary: Получить баланс своей карты
+      operationId: getBalance
+      parameters:
+      - name: cardId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: number
+  /api/auth/token-info:
+    get:
+      tags:
+      - auth-controller
+      summary: Получение информации из JWT токена
+      operationId: getTokenInfo
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/TokenInfoResponse'
+      security:
+      - Bearer Authentication: []
+  /api/admin/users/{id}:
+    get:
+      tags:
+      - Страница для админа
+      summary: Получить данные пользователя
+      operationId: getUserById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UserDto'
+  /api/admin/cards:
+    get:
+      tags:
+      - Страница для админа
+      summary: Получаем все карты с пагинацией
+      operationId: getCards
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sortBy
+        in: query
+        required: false
+        schema:
+          type: string
+          default: id
+      - name: direction
+        in: query
+        required: false
+        schema:
+          type: string
+          default: asc
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/PageCardDto'
+  /api/admin/cards/{id}:
+    get:
+      tags:
+      - Страница для админа
+      summary: Получить карту по ID
+      operationId: getCardById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CardDto'
+      security:
+      - Bearer Authentication: []
+    delete:
+      tags:
+      - Страница для админа
+      summary: Удалить карту по ID
+      operationId: deleteCardById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: boolean
+  /api/admin/users/delete/{id}:
+    delete:
+      tags:
+      - Страница для админа
+      summary: Удалить пользователя
+      operationId: deleteUser
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+components:
+  schemas:
+    UserDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        password:
+          type: string
+        roles:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+            enum:
+            - ADMIN
+            - USER
+    AuthRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    UserCreateDto:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Имя пользователя
+          example: admin
+        password:
+          type: string
+          description: Пароль
+          writeOnly: true
+          example: secret
+        role:
+          type: string
+          description: Роль
+          example: ADMIN or USER
+    CreateOrUpdateCardDto:
+      type: object
+      properties:
+        cardId:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+        ownerId:
+          type: integer
+          format: int64
+    CardDto:
+      type: object
+      properties:
+        cardId:
+          type: integer
+          format: int64
+        cardNumber:
+          type: string
+        ownerName:
+          type: string
+        expirationDate:
+          type: string
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+        balance:
+          type: number
+        owner:
+          $ref: '#/components/schemas/UserDto'
+    PageCardDto:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/CardDto'
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: '#/components/schemas/SortObject'
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        empty:
+          type: boolean
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        sort:
+          $ref: '#/components/schemas/SortObject'
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        unpaged:
+          type: boolean
+        paged:
+          type: boolean
+    SortObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        sorted:
+          type: boolean
+        unsorted:
+          type: boolean
+    TokenInfoResponse:
+      type: object
+      properties:
+        username:
+          type: string
+        userId:
+          type: integer
+          format: int64
+        roles:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+  securitySchemes:
+    Bearer Authentication:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

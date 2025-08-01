@@ -1,0 +1,488 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: expert
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: username, value: "Иванов Иван Иванович"}
+              - column: {name: password, value: "$2a$12$Ufh6VKrtOxh5SR6epn1/H.EycYAgnEQnPbiKhXFlvHO6JBigwdQtu"} # password1
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: username, value: "Петров Пётр Петрович"}
+              - column: {name: password, value: "$2a$12$gRJ8OghqZe7d0eHSs3c6r.YuFFRCssuCfMIHGil9JOcZHnPnD."} # password2
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: username, value: "Сидоров Сидор Сидорович"}
+              - column: {name: password, value: "$2a$12$ejW28kDoWz9Oa1Sgz/hRNu11V61SdQ9/6Izxy1IktwXCwNHA4DaOq"} # password3
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: username, value: "Кузнецова Анна Михайловна"}
+              - column: {name: password, value: "$2a$12$8nc2lkaGP46/XmLd6uuTLePrcDQ9hMx/7E9Nk2hY6flITa2bCzd.C"} # password4
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: username, value: "Морозов Алексей Николаевич"}
+              - column: {name: password, value: "$2a$12$.YxjeSw3DT.FX40OeOKoO.6CWw8FOfymTRguzP6VXyzYs3rsueKui"} # password5
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: username, value: "Волкова Марина Сергеевна"}
+              - column: {name: password, value: "$2a$12$i2XMlTpFVSARV56jFK4vgO1xNDWxX8axlqvNieF8fBfPStrrnBgSu"} # password6
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: username, value: "Николаев Дмитрий Павлович"}
+              - column: {name: password, value: "$2a$12$SaOMQU1T9hxwJptfXv1KUeN2AEkSsoOC5YiULoVu1HHSS/GRacBda"} # password7
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: username, value: "Смирнова Елена Викторовна"}
+              - column: {name: password, value: "$2a$12$PA/EZw61YfIXoDmD1X537eDrWqZFX0zAmQGDajQ6MsOXqSlqiy3uO"} # password8
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: username, value: "Федоров Иван Сергеевич"}
+              - column: {name: password, value: "$2a$12$WKsFUqwc/J.wPkcy4eS/gOFg626WBV9y/7qZmgwrM.AAmQMPVzRgO"} # password9
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: username, value: "Михайлова Татьяна Алексеевна"}
+              - column: {name: password, value: "$2a$12$.aaJ62wTNhB4HGobJpNSFOaTFqsM9HCbcw0U.7e9itD1/HzV36AHa"} # password10
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: username, value: "Громов Сергей Викторович"}
+              - column: {name: password, value: "$2a$12$TjYM6KG9V5MeQWObqnPz2OD7JSw1phdYUSmsiYtqyjB3ipOy8l/h6"} # password11
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: username, value: "Егорова Ольга Николаевна"}
+              - column: {name: password, value: "$2a$12$z1vylBGe6YFN4WyO5JANAO.04/DsApCBDbSujmTH5.qXOsYf.bTCa"} # password12
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: username, value: "Зайцев Максим Романович"}
+              - column: {name: password, value: "$2a$12$ycD3yrRCGz7lnP6LAhP7vOPLQQ/2j.iiOP3GjDxhQDYLFC1ReHvHu"} # password13
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: username, value: "Козлова Мария Ивановна"}
+              - column: {name: password, value: "$2a$12$SYC.eH9SoU9ey1iwyEGZkuMLkDYImF8W42ZlNbUnA7FaTsYksy9z."} # password14
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: username, value: "Лебедев Андрей Сергеевич"}
+              - column: {name: password, value: "$2a$12$6H6tMI4.BeIHELq/LRgyAePx0GyjZd7MQrKVeI2pEk0UqDM9Cpu0C"} # password15
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: username, value: "Медведева Наталья Петровна"}
+              - column: {name: password, value: "$2a$12$PzrCzY0egbY0t6bVaI4vAuuvWpHYWCC6dcvNYNTxAtTyeR/56sb46"} # password16
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: username, value: "Никитин Василий Юрьевич"}
+              - column: {name: password, value: "$2a$12$efSMxhygYXDN6tdJ74n5OOz8uJneKqcED25xoyAzL5OPxqNK8DMFe"} # password17
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: username, value: "Орлова Виктория Андреевна"}
+              - column: {name: password, value: "$2a$12$tzhjelOccMtqWlPNgOFVCOCOlaXaLB9qLnaJiJs2UgF5EcN4PHA.m"} # password18
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: username, value: "Павлов Константин Михайлович"}
+              - column: {name: password, value: "$2a$12$t8oWZ2KRErYBXWVvOD7tfunT/BdAiSfAhmaM0aFeHKDSURFkIkhza"} # password19
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: username, value: "Романова Елена Анатольевна"}
+              - column: {name: password, value: "$2a$12$i7DoLO7Bco6i6HPjwwh6EOYTfQrqXC9j3EziINxWev0Vzv.y95Ee."} # password20
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: username, value: "Соколов Дмитрий Александрович"}
+              - column: {name: password, value: "$2a$12$GAjWYZT9XWWJdtHJTAxPdO5s/M8M32Y3OipJwhNAgHAxQm3BKa6GG"} # password21
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: username, value: "Тихомиров Алексей Юрьевич"}
+              - column: {name: password, value: "$2a$12$wL5RYZgcdp3DVpEQsuxG8O6kgldCcqGzUOIhhOlFwstSfoFAmVVcS"} # password22
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: username, value: "Ушаков Сергей Иванович"}
+              - column: {name: password, value: "$2a$12$Z93cSsfW/4DhW8jw.8iFxurMtgnaY23.Ks9QoMPkb.NlzuJdv5xcG"} # password23
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 24}
+              - column: {name: username, value: "Фролова Анастасия Сергеевна"}
+              - column: {name: password, value: "$2a$12$7ujgpxmr.y5yjAP7QNsslOxgPcY9d9Cm2Shu3UBYisN2Gb83jVIES"} # password24
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 25}
+              - column: {name: username, value: "Харитонов Владимир Дмитриевич"}
+              - column: {name: password, value: "$2a$12$Xbz9fwKnzrsiYGvomrR/Huebzdg0w9dxwgjHDVMZbn.SC/SIbaBFS"} # password25
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 26}
+              - column: {name: username, value: "Цветкова Марина Ивановна"}
+              - column: {name: password, value: "$2a$12$exdobc0CBmQ1q2VNMVHcae2BNjky49vntzvJPIgRRyoH3mRWTWKJu"} # password26
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 27}
+              - column: {name: username, value: "Чистяков Алексей Петрович"}
+              - column: {name: password, value: "$2a$12$pCiKOLfZ9yYBkLMTbOrfneAi4hn6nBDKQCLrzPBB9vmkaR/GR7IUq"} # пароль: password27
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 28}
+              - column: {name: username, value: "Шмидт Наталья Владимировна"}
+              - column: {name: password, value: "$2a$12$CwDKo2WOmhPBz4n09zeYEOpqS4fG2RDsPmQnU4ayam0UYRKAgZZO."} # пароль: password28
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 29}
+              - column: {name: username, value: "Щербаков Иван Андреевич"}
+              - column: {name: password, value: "$2a$12$EW2dLsPAL8nBLbfQ3x.4aOr1R6gkmXTKaiTtwXmdZLCduGhWlnFL."} # пароль: password29
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: id, valueNumeric: 30}
+              - column: {name: username, value: "Юдина Татьяна Сергеевна"}
+              - column: {name: password, value: "$2a$12$HM0pUK7ERH0ScZh8T3ojbujva0REz88890X/VIfvxH0LeIA2VPzTa"} # пароль: password30
+
+        # Вставка 30 карт, по одной на пользователя
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: card_number, value: "4000 1234 5678 0001"}
+              - column: {name: owner_name, value: "Иванов Иван Иванович"}
+              - column: {name: expiration_date, value: "12/27"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1000.00}
+              - column: {name: owner_id, valueNumeric: 1}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: card_number, value: "4000 1234 5678 0002"}
+              - column: {name: owner_name, value: "Петров Пётр Петрович"}
+              - column: {name: expiration_date, value: "11/26"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1500.00}
+              - column: {name: owner_id, valueNumeric: 2}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: card_number, value: "4000 1234 5678 0003"}
+              - column: {name: owner_name, value: "Сидоров Сидор Сидорович"}
+              - column: {name: expiration_date, value: "10/25"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 2000.00}
+              - column: {name: owner_id, valueNumeric: 3}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: card_number, value: "4000 1234 5678 0004"}
+              - column: {name: owner_name, value: "Кузнецова Анна Михайловна"}
+              - column: {name: expiration_date, value: "09/27"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1200.00}
+              - column: {name: owner_id, valueNumeric: 4}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: card_number, value: "4000 1234 5678 0005"}
+              - column: {name: owner_name, value: "Морозов Алексей Николаевич"}
+              - column: {name: expiration_date, value: "08/26"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1800.00}
+              - column: {name: owner_id, valueNumeric: 5}
+        # ... и так далее до 30 (для сокращения примера полностью вставлю до 10 карт)
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: card_number, value: "4000 1234 5678 0006"}
+              - column: {name: owner_name, value: "Волкова Марина Сергеевна"}
+              - column: {name: expiration_date, value: "07/28"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1300.00}
+              - column: {name: owner_id, valueNumeric: 6}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: card_number, value: "4000 1234 5678 0007"}
+              - column: {name: owner_name, value: "Николаев Дмитрий Павлович"}
+              - column: {name: expiration_date, value: "06/25"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1100.00}
+              - column: {name: owner_id, valueNumeric: 7}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: card_number, value: "4000 1234 5678 0008"}
+              - column: {name: owner_name, value: "Смирнова Елена Викторовна"}
+              - column: {name: expiration_date, value: "05/27"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1400.00}
+              - column: {name: owner_id, valueNumeric: 8}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: card_number, value: "4000 1234 5678 0009"}
+              - column: {name: owner_name, value: "Федоров Иван Сергеевич"}
+              - column: {name: expiration_date, value: "04/26"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1700.00}
+              - column: {name: owner_id, valueNumeric: 9}
+        - insert:
+            tableName: cards
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: card_number, value: "4000 1234 5678 0010"}
+              - column: {name: owner_name, value: "Михайлова Татьяна Алексеевна"}
+              - column: {name: expiration_date, value: "03/28"}
+              - column: {name: status, value: "ACTIVE"}
+              - column: {name: balance, valueNumeric: 1600.00}
+              - column: {name: owner_id, valueNumeric: 10}
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 11 }
+              - column: { name: card_number, value: "4000 1234 5678 0011" }
+              - column: { name: owner_name, value: "Громов Сергей Викторович" }
+              - column: { name: expiration_date, value: "02/26" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1250.00 }
+              - column: { name: owner_id, valueNumeric: 11 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 12 }
+              - column: { name: card_number, value: "4000 1234 5678 0012" }
+              - column: { name: owner_name, value: "Егорова Ольга Николаевна" }
+              - column: { name: expiration_date, value: "01/27" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1350.00 }
+              - column: { name: owner_id, valueNumeric: 12 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 13 }
+              - column: { name: card_number, value: "4000 1234 5678 0013" }
+              - column: { name: owner_name, value: "Зайцев Максим Романович" }
+              - column: { name: expiration_date, value: "12/25" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1900.00 }
+              - column: { name: owner_id, valueNumeric: 13 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 14 }
+              - column: { name: card_number, value: "4000 1234 5678 0014" }
+              - column: { name: owner_name, value: "Козлова Мария Ивановна" }
+              - column: { name: expiration_date, value: "11/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1000.00 }
+              - column: { name: owner_id, valueNumeric: 14 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 15 }
+              - column: { name: card_number, value: "4000 1234 5678 0015" }
+              - column: { name: owner_name, value: "Лебедев Андрей Сергеевич" }
+              - column: { name: expiration_date, value: "10/26" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1750.00 }
+              - column: { name: owner_id, valueNumeric: 15 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 16 }
+              - column: { name: card_number, value: "4000 1234 5678 0016" }
+              - column: { name: owner_name, value: "Медведева Наталья Петровна" }
+              - column: { name: expiration_date, value: "09/27" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1600.00 }
+              - column: { name: owner_id, valueNumeric: 16 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 17 }
+              - column: { name: card_number, value: "4000 1234 5678 0017" }
+              - column: { name: owner_name, value: "Никитин Василий Юрьевич" }
+              - column: { name: expiration_date, value: "08/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1050.00 }
+              - column: { name: owner_id, valueNumeric: 17 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 18 }
+              - column: { name: card_number, value: "4000 1234 5678 0018" }
+              - column: { name: owner_name, value: "Орлова Виктория Андреевна" }
+              - column: { name: expiration_date, value: "07/25" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1850.00 }
+              - column: { name: owner_id, valueNumeric: 18 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 19 }
+              - column: { name: card_number, value: "4000 1234 5678 0019" }
+              - column: { name: owner_name, value: "Павлов Константин Михайлович" }
+              - column: { name: expiration_date, value: "06/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1950.00 }
+              - column: { name: owner_id, valueNumeric: 19 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 20 }
+              - column: { name: card_number, value: "4000 1234 5678 0020" }
+              - column: { name: owner_name, value: "Романова Елена Анатольевна" }
+              - column: { name: expiration_date, value: "05/27" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1450.00 }
+              - column: { name: owner_id, valueNumeric: 20 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 21 }
+              - column: { name: card_number, value: "4000 1234 5678 0021" }
+              - column: { name: owner_name, value: "Соколов Дмитрий Александрович" }
+              - column: { name: expiration_date, value: "04/26" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1500.00 }
+              - column: { name: owner_id, valueNumeric: 21 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 22 }
+              - column: { name: card_number, value: "4000 1234 5678 0022" }
+              - column: { name: owner_name, value: "Тихомиров Алексей Юрьевич" }
+              - column: { name: expiration_date, value: "03/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1400.00 }
+              - column: { name: owner_id, valueNumeric: 22 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 23 }
+              - column: { name: card_number, value: "4000 1234 5678 0023" }
+              - column: { name: owner_name, value: "Ушаков Сергей Иванович" }
+              - column: { name: expiration_date, value: "02/27" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1350.00 }
+              - column: { name: owner_id, valueNumeric: 23 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 24 }
+              - column: { name: card_number, value: "4000 1234 5678 0024" }
+              - column: { name: owner_name, value: "Фролова Анастасия Сергеевна" }
+              - column: { name: expiration_date, value: "01/26" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1600.00 }
+              - column: { name: owner_id, valueNumeric: 24 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 25 }
+              - column: { name: card_number, value: "4000 1234 5678 0025" }
+              - column: { name: owner_name, value: "Харитонов Владимир Дмитриевич" }
+              - column: { name: expiration_date, value: "12/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1700.00 }
+              - column: { name: owner_id, valueNumeric: 25 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 26 }
+              - column: { name: card_number, value: "4000 1234 5678 0026" }
+              - column: { name: owner_name, value: "Цветкова Марина Ивановна" }
+              - column: { name: expiration_date, value: "11/25" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1550.00 }
+              - column: { name: owner_id, valueNumeric: 26 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 27 }
+              - column: { name: card_number, value: "4000 1234 5678 0027" }
+              - column: { name: owner_name, value: "Чистяков Алексей Петрович" }
+              - column: { name: expiration_date, value: "10/27" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1800.00 }
+              - column: { name: owner_id, valueNumeric: 27 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 28 }
+              - column: { name: card_number, value: "4000 1234 5678 0028" }
+              - column: { name: owner_name, value: "Шмидт Наталья Владимировна" }
+              - column: { name: expiration_date, value: "09/26" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1650.00 }
+              - column: { name: owner_id, valueNumeric: 28 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 29 }
+              - column: { name: card_number, value: "4000 1234 5678 0029" }
+              - column: { name: owner_name, value: "Щербаков Иван Андреевич" }
+              - column: { name: expiration_date, value: "08/25" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1300.00 }
+              - column: { name: owner_id, valueNumeric: 29 }
+        - insert:
+            tableName: cards
+            columns:
+              - column: { name: id, valueNumeric: 30 }
+              - column: { name: card_number, value: "4000 1234 5678 0030" }
+              - column: { name: owner_name, value: "Юдина Татьяна Сергеевна" }
+              - column: { name: expiration_date, value: "07/28" }
+              - column: { name: status, value: "ACTIVE" }
+              - column: { name: balance, valueNumeric: 1750.00 }
+              - column: { name: owner_id, valueNumeric: 30 }
