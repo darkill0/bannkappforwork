@@ -41,22 +41,15 @@ public class AdminController {
 
     @Operation(summary = "Получаем все карты с пагинацией")
     @GetMapping("/cards")
-    public Page<CardDto> getCards(@RequestParam(defaultValue = "0") int page,
-                                  @RequestParam(defaultValue = "10") int size,
-                                  @RequestParam(defaultValue = "id") String sortBy,
-                                  @RequestParam(defaultValue = "asc") String direction) {
+    public Page<CardDto> getCards(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String direction) {
 
-        Set<String> allowedSortFields = Set.of(
-                "id", "cardNumber", "ownerName", "expirationDate", "status", "balance"
-        );
+        Set<String> allowedSortFields = Set.of("id", "cardNumber", "ownerName", "expirationDate", "status", "balance");
 
         if (!allowedSortFields.contains(sortBy)) {
             throw new IllegalArgumentException("Недопустимое поле сортировки: " + sortBy);
         }
 
-        Sort sort = direction.equalsIgnoreCase("desc")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
+        Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
         Pageable pageable = PageRequest.of(page, size, sort);
 
@@ -92,12 +85,7 @@ public class AdminController {
 
     @Operation(summary = "Перевести деньги между картами")
     @PostMapping("/transfer")
-    public boolean transferMoney(
-            @RequestParam Long userId,
-            @RequestParam Long firstCardId,
-            @RequestParam Long secondCardId,
-            @RequestParam Long amount
-    ) {
+    public boolean transferMoney(@RequestParam Long userId, @RequestParam Long firstCardId, @RequestParam Long secondCardId, @RequestParam Long amount) {
         logger.info("Админ инициирует перевод: userId={}, с карты {} на карту {} сумму {}", userId, firstCardId, secondCardId, amount);
         return cardService.transferMoneyFromCardToCard(userId, firstCardId, secondCardId, amount);
     }
